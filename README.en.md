@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/version-0.1.0-7c3aed.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Python](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)
 ![Tests](https://img.shields.io/badge/tests-29%20passing-success.svg)
 [![CI](https://github.com/HeiGeAi/heige-audio/actions/workflows/ci.yml/badge.svg)](https://github.com/HeiGeAi/heige-audio/actions/workflows/ci.yml)

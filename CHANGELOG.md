@@ -13,7 +13,7 @@
 - `references/prompt-recipes.md`：跨语种翻配、参考视频重新配音、文生音频、音频分轨四类任务的完整样例。
 - `scripts/check_prompt.py`：离线提示词校验器，零第三方依赖。检查时间戳格式与顺序、台词字数容量、排他声明、视觉词黑名单、角色声线首次出场定义。
 - `tests/test_check_prompt.py`：29 个单元测试，覆盖每条规则的正反例和命令行退出码。
-- `.github/workflows/ci.yml`：Python 3.9、3.11、3.12 矩阵，跑单元测试和样例自检。
+- `.github/workflows/ci.yml`：Python 3.10、3.11、3.12 矩阵，跑单元测试和样例自检。
 - `README.md`、`README.en.md`：双语说明、徽章、快速开始与贡献方式。
 
 ### 口径说明
