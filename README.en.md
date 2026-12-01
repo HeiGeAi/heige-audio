@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)
-![Tests](https://img.shields.io/badge/tests-29%20passing-success.svg)
+![Tests](https://img.shields.io/badge/tests-71%20passing-success.svg)
 [![CI](https://github.com/HeiGeAi/heige-audio/actions/workflows/ci.yml/badge.svg)](https://github.com/HeiGeAi/heige-audio/actions/workflows/ci.yml)
 
 # heige-audio
@@ -31,16 +31,20 @@ The method comes from a real video production pipeline and is used on every vide
 
 ## What it checks
 
-`scripts/check_prompt.py` uses only the Python 3 standard library and checks six categories:
+`scripts/check_prompt.py` uses only the Python 3 standard library and checks ten categories:
 
 | Check | Level | Example |
 |---|---|---|
-| Timestamp format | error | `[1.20s:3.50s]`, `[1.2S:3.5S]`, `[1.2s：3.5s]`, full-width brackets |
+| Timestamp format | error | `[1.20s:3.50s]`, `[1.2S:3.5S]`, `[1.2s：3.5s]`, full-width brackets, negative timestamps |
 | Timeline order | error | end before start, start going backwards, two dialogue intervals overlapping |
-| Dialogue capacity | error | 25 Chinese characters in a 4 second interval, over 5 characters per second |
-| Character voice | error | a character speaks before a `(固定属性: ...)` definition appears |
+| Multiple timestamps on one line | warning | two or more timestamps in one line (W101) |
+| Duplicate intervals | warning | two intervals with identical start and end (W102) |
+| Dialogue capacity | error | 25 Chinese characters in a 4 second interval, over 5 characters per second; Latin letters and digits count as half |
+| Character voice | error | a character speaks before a `(固定属性: ...)` definition; narration prefixes such as 旁白 and 字幕 are not characters |
 | Exclusion statements | warning | no "no music", dialogue without "only quote lines", screen text without "do not read" |
-| Visual words | warning | 8K, focal length, depth of field, close-up, composition, color tone, 16:9 |
+| Visual words | warning | 8K, focal length, depth of field, close-up, composition, color tone, 16:9; sample rates such as 48kHz are exempt |
+| Quote pairing | error | an unclosed quote, or an odd number of quote marks in the file |
+| Total duration | error and warning | an interval longer than 6 minutes; a declared total that disagrees with the last interval end |
 
 The exit code is 1 when there are errors and 0 when there are only warnings, so it works as a CI gate. Use `--format json` for machine-readable output.
 
@@ -120,7 +124,7 @@ heige-audio/
 ├── scripts/
 │   └── check_prompt.py           offline prompt checker
 ├── tests/
-│   └── test_check_prompt.py      29 unit tests
+│   └── test_check_prompt.py      71 unit tests
 ├── .github/workflows/ci.yml      tests and sample self-check
 ├── CHANGELOG.md
 ├── LICENSE

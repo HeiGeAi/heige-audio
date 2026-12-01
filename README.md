@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)
-![Tests](https://img.shields.io/badge/tests-29%20passing-success.svg)
+![Tests](https://img.shields.io/badge/tests-71%20passing-success.svg)
 [![CI](https://github.com/HeiGeAi/heige-audio/actions/workflows/ci.yml/badge.svg)](https://github.com/HeiGeAi/heige-audio/actions/workflows/ci.yml)
 
 # heige-audio
@@ -31,16 +31,20 @@
 
 ## 能查什么
 
-`scripts/check_prompt.py` 只依赖 Python 3 标准库，检查六类问题：
+`scripts/check_prompt.py` 只依赖 Python 3 标准库，检查十项问题：
 
 | 检查 | 级别 | 例子 |
 |---|---|---|
-| 时间戳格式 | 错误 | `[1.20s:3.50s]`、`[1.2S:3.5S]`、`[1.2s：3.5s]`、全角方括号 |
+| 时间戳格式 | 错误 | `[1.20s:3.50s]`、`[1.2S:3.5S]`、`[1.2s：3.5s]`、全角方括号、负时间戳 |
 | 时间轴顺序 | 错误 | 终点小于起点、起点倒退、两段台词落在重叠区间 |
-| 台词容量 | 错误 | 4 秒区间塞 25 个汉字，按每秒 5 字算已经超了 |
-| 角色声线 | 错误 | 角色第一次说台词，前面没有 `（固定属性：...）` 定义 |
+| 一行多时间戳 | 建议 | 一行写了两个以上时间戳，W101 |
+| 重复区间 | 建议 | 两条区间起止完全相同，W102 |
+| 台词容量 | 错误 | 4 秒区间塞 25 个汉字，按每秒 5 字算已经超了；英文与数字按半个汉字折算 |
+| 角色声线 | 错误 | 角色第一次说台词，前面没有 `（固定属性：...）` 定义；旁白、字幕这类前缀不算角色 |
 | 排他声明 | 建议 | 没写不要配乐、有台词没声明只说引号、有字幕没声明无需朗读 |
-| 视觉词 | 建议 | 8K、焦距、景深、特写、构图、色调、16:9 |
+| 视觉词 | 建议 | 8K、焦距、景深、特写、构图、色调、16:9；48kHz 这类采样率不算 |
+| 引号配对 | 错误 | 引号没闭合，全文引号数是奇数 |
+| 总时长 | 错误与建议 | 单条区间超过 6 分钟；声明的总时长与最后区间终点对不上 |
 
 有错误退出码为 1，只有建议退出码为 0，能直接当 CI 闸门。`--format json` 输出机器可读结果。
 
@@ -120,7 +124,7 @@ heige-audio/
 ├── scripts/
 │   └── check_prompt.py           离线校验器
 ├── tests/
-│   └── test_check_prompt.py      29 个单元测试
+│   └── test_check_prompt.py      71 个单元测试
 ├── .github/workflows/ci.yml      测试与样例自检
 ├── CHANGELOG.md
 ├── LICENSE
