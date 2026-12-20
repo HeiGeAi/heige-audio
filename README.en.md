@@ -1,7 +1,7 @@
 <div align="center">
 
 ![Version](https://img.shields.io/badge/version-0.1.0-7c3aed.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)
 ![Tests](https://img.shields.io/badge/tests-71%20passing-success.svg)
@@ -145,6 +145,4 @@ When you add a validation rule, add both a positive and a negative test. Prompt 
 
 ## License
 
-MIT. Use it, fork it, share it.
-
-MIT License. Use it, fork it, share it.
+Original work is available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the other parties defined there. Earlier MIT versions and third-party materials retain their original licenses.

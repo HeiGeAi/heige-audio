@@ -1,7 +1,7 @@
 ---
 name: heige-audio
 description: 用 Seed Audio 1.5 给视频或文字做整套声音：跨语种翻配、参考视频重新配音、文生音频、音频分轨。含时间轴提示词写法、离线校验脚本、验收清单和边界。用户说给视频配音、换配乐、加音效、视频翻译出海、做广播剧、把音频拆轨、AI 视频声音太假时使用。
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
   version: "0.1.0"
   repository: "https://github.com/HeiGeAi/heige-audio"
