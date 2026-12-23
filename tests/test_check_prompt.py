@@ -557,6 +557,21 @@ class CommandLineTests(unittest.TestCase):
         self.assertIn("E101", result.stdout)
         self.assertIn("<stdin>", result.stdout)
 
+    def test_nonfinite_or_unrepresentably_small_rates_report_usage_errors(self):
+        for rate in ("nan", "+inf", "-inf", "1e500", "1e-320"):
+            with self.subTest(rate=rate):
+                result = run_cli(["-", "--max-cps=" + rate], stdin_text=BASE_PROMPT)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("--max-cps", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_library_rejects_invalid_rates_before_processing(self):
+        for rate in (float("nan"), float("inf"), -1, 0, True):
+            with self.subTest(rate=rate), self.assertRaisesRegex(ValueError, "max-cps"):
+                check_prompt.check_text("", max_cps=rate)
+        self.assertEqual(check_prompt.check_text(BASE_PROMPT, max_cps=5.5), [])
+
     def test_max_cps_zero_exits_two(self):
         result = run_cli(["-", "--max-cps", "0"], stdin_text="")
         self.assertEqual(result.returncode, 2)

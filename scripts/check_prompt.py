@@ -489,7 +489,10 @@ def _check_capacity(
         if chars <= capacity + 1e-9:
             continue
 
-        need = math.ceil(chars / max_cps * 10) / 10
+        tenths = chars / max_cps * 10
+        if not math.isfinite(tenths):
+            raise ValueError("--max-cps 过小，无法计算台词时长")
+        need = math.ceil(tenths) / 10
         _add(
             findings,
             "error",
@@ -682,8 +685,18 @@ def _check_duration(
             )
 
 
+def _validate_max_cps(value: float) -> None:
+    try:
+        if type(value) in (int, float) and math.isfinite(value) and value > 0:
+            return
+    except OverflowError:
+        pass
+    raise ValueError("--max-cps 必须是大于 0 的有限数")
+
+
 def check_text(text: str, max_cps: float = 5.0) -> List[Finding]:
     """校验一段提示词文本，返回全部结果。"""
+    _validate_max_cps(max_cps)
     raw_lines = text.splitlines(keepends=True)
     lines = [item.rstrip("\r\n") for item in raw_lines]
 
@@ -775,8 +788,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if args.max_cps <= 0:
-        parser.error("--max-cps 必须大于 0")
+    try:
+        _validate_max_cps(args.max_cps)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if args.path == "-":
         source = "<stdin>"
@@ -793,7 +808,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print("读取失败：%s（%s）" % (path, exc), file=sys.stderr)
             return 2
 
-    findings = check_text(text, max_cps=args.max_cps)
+    try:
+        findings = check_text(text, max_cps=args.max_cps)
+    except ValueError as exc:
+        parser.error(str(exc))
     errors = [item for item in findings if item.level == "error"]
     warnings = [item for item in findings if item.level == "warning"]
 
